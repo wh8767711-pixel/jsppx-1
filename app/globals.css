@@ -1,0 +1,39 @@
+:root {
+  --ink: #17201d;
+  --muted: #66736f;
+  --line: #dfe6e2;
+  --paper: #f7f8f4;
+  --panel: #ffffff;
+  --teal: #0d8b8d;
+  --coral: #ef6b54;
+  --lime: #c9e265;
+  --graphite: #24302d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  color: #17201d;
+  background: #f7f8f4;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}

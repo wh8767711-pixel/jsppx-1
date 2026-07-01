@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitLink 健身社区</title>
+  <style>
+    :root {
+      --ink: #17201d;
+      --muted: #66736f;
+      --line: #dfe6e2;
+      --paper: #f7f8f4;
+      --panel: #ffffff;
+      --teal: #0d8b8d;
+      --coral: #ef6b54;
+      --lime: #c9e265;
+      --graphite: #24302d;
+      --shadow: 0 18px 45px rgba(23, 32, 29, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(18px, 5vw, 72px);
+      color: #fff;
+      background: linear-gradient(180deg, rgba(20, 29, 26, 0.82), rgba(20, 29, 26, 0));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      color: var(--graphite);
+      background: var(--lime);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 28px);
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 14px;
+    }
+
+    .nav a {
+      white-space: nowrap;
+    }
+
+    .nav a:hover {
+      color: #fff;
+    }
+
+    .header-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      white-space: nowrap;
+    }
+
+    .hero {
+      min-height: 92vh;
+      position: relative;
+      display: grid;
+      align-items: end;
+      padding: 116px clamp(18px, 5vw, 72px) 64px;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(18, 28, 25, 0.92) 0%, rgba(18, 28, 25, 0.72) 34%, rgba(18, 28, 25, 0.2) 68%, rgba(18, 28, 25, 0.18) 100%),
+        linear-gradient(0deg, rgba(18, 28, 25, 0.72), rgba(18, 28, 25, 0.06) 42%),
+        url("assets/fitness-community-hero.png") center / cover no-repeat;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      width: 100%;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--lime);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(44px, 8vw, 88px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 600px;
+      margin: 24px 0 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: clamp(16px, 2vw, 20px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: var(--graphite);
+      background: var(--lime);
+      box-shadow: 0 14px 30px rgba(201, 226, 101, 0.24);
+    }
+
+    .btn-secondary {
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 640px;
+      margin-top: 54px;
+    }
+
+    .metric {
+      min-height: 94px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: clamp(24px, 4vw, 34px);
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 13px;
+    }
+
+    .section {
+      padding: clamp(58px, 8vw, 96px) clamp(18px, 5vw, 72px);
+    }
+
+    .section-alt {
+      background: #eef3ef;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      max-width: 1120px;
+      margin: 0 auto 30px;
+    }
+
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--teal);
+      font-weight: 900;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 50px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .feed-grid,
+    .group-grid,
+    .event-grid {
+      display: grid;
+      max-width: 1120px;
+      margin: 0 auto;
+      gap: 18px;
+    }
+
+    .feed-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+    }
+
+    .post-stack,
+    .side-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 8px 24px rgba(23, 32, 29, 0.06);
+      overflow: hidden;
+    }
+
+    .post {
+      padding: 22px;
+    }
+
+    .post-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 900;
+      background: var(--teal);
+    }
+
+    .avatar.coral {
+      background: var(--coral);
+    }
+
+    .avatar.graphite {
+      background: var(--graphite);
+    }
+
+    .user strong,
+    .user span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .user span,
+    .post-time,
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .post h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.24;
+    }
+
+    .post p {
+      margin: 0;
+      color: #46524f;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      color: #31514e;
+      background: #e5f4ef;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .chip-button {
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--graphite);
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .chip-button.active {
+      border-color: rgba(239, 107, 84, 0.4);
+      color: #9f3f30;
+      background: #fff0ec;
+    }
+
+    .panel-pad {
+      padding: 22px;
+    }
+
+    .challenge {
+      color: #fff;
+      background: var(--graphite);
+    }
+
+    .challenge h3,
+    .leaderboard h3,
+    .join-panel h3 {
+      margin: 0 0 16px;
+      font-size: 22px;
+    }
+
+    .challenge p {
+      margin: 0 0 20px;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .progress {
+      overflow: hidden;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .progress span {
+      display: block;
+      width: 72%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--lime), var(--coral));
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .leader-item,
+    .event-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .leader-item:first-of-type,
+    .event-row:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .rank {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      color: var(--graphite);
+      background: var(--lime);
+      font-weight: 900;
+    }
+
+    .score {
+      color: var(--teal);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .group-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .group-card {
+      display: grid;
+      gap: 18px;
+      min-height: 260px;
+      padding: 22px;
+    }
+
+    .group-icon {
+      display: grid;
+      place-items: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--teal);
+      font-weight: 900;
+      font-size: 22px;
+    }
+
+    .group-card:nth-child(2) .group-icon {
+      background: var(--coral);
+    }
+
+    .group-card:nth-child(3) .group-icon {
+      color: var(--graphite);
+      background: var(--lime);
+    }
+
+    .group-card h3 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    .group-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .group-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .event-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .day {
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: #fff;
+      font-weight: 800;
+    }
+
+    .day.hot {
+      color: var(--graphite);
+      border-color: rgba(201, 226, 101, 0.7);
+      background: var(--lime);
+    }
+
+    .day.today {
+      color: #fff;
+      border-color: var(--teal);
+      background: var(--teal);
+    }
+
+    .event-date {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--graphite);
+      font-weight: 900;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .event-date span {
+      display: block;
+      font-size: 12px;
+      opacity: 0.72;
+    }
+
+    .event-row h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .join-band {
+      color: #fff;
+      background: linear-gradient(135deg, var(--graphite), #116164 58%, #f07a60);
+    }
+
+    .join-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 34px;
+      max-width: 1120px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .join-copy h2 {
+      max-width: 520px;
+    }
+
+    .join-copy p {
+      max-width: 480px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .join-panel {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(12px);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.56);
+    }
+
+    select option {
+      color: var(--ink);
+    }
+
+    .form-note {
+      min-height: 22px;
+      margin: 14px 0 0;
+      color: var(--lime);
+      font-weight: 800;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px clamp(18px, 5vw, 72px);
+      color: #6b7672;
+      background: #fff;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .site-header {
+        position: absolute;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        min-height: 92vh;
+        background-position: 58% center;
+      }
+
+      .hero-metrics,
+      .feed-grid,
+      .group-grid,
+      .event-grid,
+      .join-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-header {
+        padding: 14px 16px;
+      }
+
+      .header-action {
+        min-height: 36px;
+        padding: 0 11px;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 100px 16px 40px;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .metric {
+        min-height: 80px;
+      }
+
+      .post-top,
+      .post-actions,
+      .leader-item,
+      .event-row,
+      .footer {
+        align-items: flex-start;
+      }
+
+      .post-actions,
+      .footer {
+        flex-direction: column;
+      }
+
+      .event-row {
+        grid-template-columns: auto 1fr;
+      }
+
+      .event-row .chip-button {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="FitLink 首页">
+      <span class="brand-mark">F</span>
+      <span>FitLink</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#feed">动态</a>
+      <a href="#groups">训练小组</a>
+      <a href="#events">线下活动</a>
+      <a href="#join">加入社区</a>
+    </nav>
+    <a class="header-action" href="#join">开始打卡</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="FitLink 健身社区">
+      <div class="hero-inner">
+        <div class="eyebrow">Community Training</div>
+        <h1>FitLink 健身社区</h1>
+        <p class="hero-copy">把训练计划、同城搭子、每日打卡和活动约练放在一起。这里没有孤单硬撑，只有更稳定的节奏和一群认真生活的人。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">加入本周挑战</a>
+          <a class="btn btn-secondary" href="#feed">查看社区动态</a>
+        </div>
+        <div class="hero-metrics" aria-label="社区数据">
+          <div class="metric">
+            <strong>18K+</strong>
+            <span>活跃训练者</span>
+          </div>
+          <div class="metric">
+            <strong>246</strong>
+            <span>本周同城约练</span>
+          </div>
+          <div class="metric">
+            <strong>91%</strong>
+            <span>连续打卡完成率</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="feed" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Live Feed</p>
+          <h2>今天的社区动态</h2>
+        </div>
+        <p>从训练复盘到饮食灵感，成员分享的每条动态都能找到一起进步的人。</p>
+      </div>
+
+      <div class="feed-grid">
+        <div class="post-stack">
+          <article class="card post">
+            <div class="post-top">
+              <div class="user">
+                <span class="avatar">林</span>
+                <div>
+                  <strong>林夏</strong>
+                  <span>力量训练 · 上海</span>
+                </div>
+              </div>
+              <span class="post-time">12 分钟前</span>
+            </div>
+            <h3>深蹲从 40kg 稳到 55kg，关键是把休息时间也写进计划。</h3>
+            <p>今天把组间休息固定在 120 秒，动作质量比之前稳定很多。下周准备继续保持这个节奏，不急着加重量。</p>
+            <div class="tag-row">
+              <span class="tag">力量训练</span>
+              <span class="tag">训练复盘</span>
+              <span class="tag">新手友好</span>
+            </div>
+            <div class="post-actions">
+              <button class="chip-button like-button" type="button">支持 128</button>
+              <button class="chip-button" type="button">加入讨论</button>
+            </div>
+          </article>
+
+          <article class="card post">
+            <div class="post-top">
+              <div class="user">
+                <span class="avatar coral">陈</span>
+                <div>
+                  <strong>陈牧</strong>
+                  <span>跑步小组 · 广州</span>
+                </div>
+              </div>
+              <span class="post-time">36 分钟前</span>
+            </div>
+            <h3>周三晚 7 点珠江边轻松跑，配速 6'30'' 到 7'00''。</h3>
+            <p>路线 5 公里，结束后一起拉伸。第一次来的朋友可以提前 10 分钟到，我们会做简单热身。</p>
+            <div class="tag-row">
+              <span class="tag">同城约练</span>
+              <span class="tag">轻松跑</span>
+              <span class="tag">5 公里</span>
+            </div>
+            <div class="post-actions">
+              <button class="chip-button like-button" type="button">想去 74</button>
+              <button class="chip-button" type="button">查看路线</button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="side-stack" aria-label="社区侧栏">
+          <section class="card panel-pad challenge">
+            <h3>7 月燃脂挑战</h3>
+            <p>本周目标：完成 4 次训练和 2 次拉伸。完成后解锁城市徽章。</p>
+            <div class="progress" aria-label="挑战进度">
+              <span></span>
+            </div>
+            <div class="progress-label">
+              <span>已完成 72%</span>
+              <span>3 天后结束</span>
+            </div>
+          </section>
+
+          <section class="card panel-pad leaderboard">
+            <h3>本周排行榜</h3>
+            <div class="leader-item">
+              <span class="rank">1</span>
+              <div>
+                <strong>周铭</strong>
+                <div class="meta">连续打卡 38 天</div>
+              </div>
+              <span class="score">982</span>
+            </div>
+            <div class="leader-item">
+              <span class="rank">2</span>
+              <div>
+                <strong>宋可</strong>
+                <div class="meta">完成 6 次训练</div>
+              </div>
+              <span class="score">914</span>
+            </div>
+            <div class="leader-item">
+              <span class="rank">3</span>
+              <div>
+                <strong>韩予</strong>
+                <div class="meta">发起 3 场约练</div>
+              </div>
+              <span class="score">861</span>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="groups" class="section section-alt">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Groups</p>
+          <h2>找到适合自己的训练圈</h2>
+        </div>
+        <p>不同阶段、不同目标，都能匹配到稳定的小组节奏。</p>
+      </div>
+
+      <div class="group-grid">
+        <article class="card group-card">
+          <span class="group-icon">力</span>
+          <div>
+            <h3>力量基础营</h3>
+            <p>每周 3 练，动作学习、重量记录、训练复盘同步推进。</p>
+          </div>
+          <div class="group-foot">
+            <span>3,428 人</span>
+            <button class="chip-button" type="button">加入</button>
+          </div>
+        </article>
+
+        <article class="card group-card">
+          <span class="group-icon">跑</span>
+          <div>
+            <h3>城市晨跑队</h3>
+            <p>工作日前晨跑和周末长距离，按配速分组，不落下新人。</p>
+          </div>
+          <div class="group-foot">
+            <span>2,106 人</span>
+            <button class="chip-button" type="button">加入</button>
+          </div>
+        </article>
+
+        <article class="card group-card">
+          <span class="group-icon">伸</span>
+          <div>
+            <h3>拉伸恢复室</h3>
+            <p>久坐、跑后、力量日后的恢复计划，帮身体回到好状态。</p>
+          </div>
+          <div class="group-foot">
+            <span>1,874 人</span>
+            <button class="chip-button" type="button">加入</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="events" class="section">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Events</p>
+          <h2>本月线下活动</h2>
+        </div>
+        <p>用真实见面建立稳定训练关系，活动名额会根据场地容量动态更新。</p>
+      </div>
+
+      <div class="event-grid">
+        <section class="card panel-pad">
+          <div class="calendar" aria-label="活动日历">
+            <span class="day">1</span>
+            <span class="day">2</span>
+            <span class="day hot">3</span>
+            <span class="day">4</span>
+            <span class="day">5</span>
+            <span class="day hot">6</span>
+            <span class="day">7</span>
+            <span class="day">8</span>
+            <span class="day today">9</span>
+            <span class="day">10</span>
+            <span class="day hot">11</span>
+            <span class="day">12</span>
+            <span class="day">13</span>
+            <span class="day hot">14</span>
+          </div>
+        </section>
+
+        <section class="card panel-pad">
+          <div class="event-row">
+            <div class="event-date">03<span>Jul</span></div>
+            <div>
+              <h3>户外体能循环课</h3>
+              <div class="meta">上海 · 徐汇滨江 · 32 人已报名</div>
+            </div>
+            <button class="chip-button" type="button">报名</button>
+          </div>
+          <div class="event-row">
+            <div class="event-date">09<span>Jul</span></div>
+            <div>
+              <h3>新手杠铃动作工作坊</h3>
+              <div class="meta">北京 · 朝阳训练馆 · 18 人已报名</div>
+            </div>
+            <button class="chip-button" type="button">报名</button>
+          </div>
+          <div class="event-row">
+            <div class="event-date">14<span>Jul</span></div>
+            <div>
+              <h3>周末 10K 配速跑</h3>
+              <div class="meta">深圳 · 人才公园 · 46 人已报名</div>
+            </div>
+            <button class="chip-button" type="button">报名</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="join" class="section join-band">
+      <div class="join-wrap">
+        <div class="join-copy">
+          <p class="section-kicker">Join</p>
+          <h2>把下一次训练安排进日程</h2>
+          <p>选择目标、城市和训练偏好，FitLink 会帮你匹配附近小组与本周挑战。</p>
+        </div>
+
+        <form class="join-panel" id="joinForm">
+          <h3>创建社区档案</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">昵称</label>
+              <input id="name" name="name" type="text" placeholder="例如：阿哲" required>
+            </div>
+            <div class="field">
+              <label for="city">城市</label>
+              <input id="city" name="city" type="text" placeholder="例如：杭州" required>
+            </div>
+            <div class="field">
+              <label for="goal">主要目标</label>
+              <select id="goal" name="goal">
+                <option>增肌力量</option>
+                <option>减脂塑形</option>
+                <option>跑步提升</option>
+                <option>拉伸恢复</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="level">训练阶段</label>
+              <select id="level" name="level">
+                <option>刚开始</option>
+                <option>规律训练中</option>
+                <option>进阶提升</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="message">训练偏好</label>
+              <textarea id="message" name="message" placeholder="喜欢早训、周末约练、偏好小团课等"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">匹配训练小组</button>
+          <p class="form-note" id="formNote" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>FitLink 健身社区</span>
+    <span>训练记录 · 同城约练 · 目标挑战</span>
+  </footer>
+
+  <script>
+    const likeButtons = document.querySelectorAll(".like-button");
+
+    likeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const parts = button.textContent.trim().split(" ");
+        const label = parts[0];
+        const count = Number(parts[1] || 0) + (button.classList.contains("active") ? -1 : 1);
+        button.classList.toggle("active");
+        button.textContent = `${label} ${count}`;
+      });
+    });
+
+    const joinForm = document.querySelector("#joinForm");
+    const formNote = document.querySelector("#formNote");
+
+    joinForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(joinForm);
+      const name = formData.get("name") || "你";
+      const city = formData.get("city") || "所在城市";
+      const goal = formData.get("goal");
+      formNote.textContent = `${name}，已为你匹配 ${city} 的「${goal}」训练小组。`;
+      joinForm.reset();
+    });
+  </script>
+</body>
+</html>
